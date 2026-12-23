@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "THE WATCHER - Resources",
+    "description": "Client entity definitions for THE WATCHER.",
+    "uuid": "8d4bdf1e-24f3-4f4b-9a9d-cd5d8a8c0011",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      80
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "8d4bdf1e-24f3-4f4b-9a9d-cd5d8a8c0012",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "8d4bdf1e-24f3-4f4b-9a9d-cd5d8a8c0001",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}
