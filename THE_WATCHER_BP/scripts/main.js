@@ -1,0 +1,9 @@
+import { world, system } from "@minecraft/server";
+const IDS = ["watcher:stalker", "watcher:crawler", "watcher:mimic"];
+const cooldown = new Map();
+function nearby(player,id,radius){try{return player.dimension.getEntities({type:id,location:player.location,maxDistance:radius}).length;}catch{return 0;}}
+function point(player,min,max){const a=Math.random()*Math.PI*2,r=min+Math.random()*(max-min);return{x:Math.floor(player.location.x+Math.cos(a)*r),y:Math.floor(player.location.y),z:Math.floor(player.location.z+Math.sin(a)*r)};}
+function spawn(player,id,min,max){const p=point(player,min,max);try{const b=player.dimension.getTopmostBlock({x:p.x,z:p.z});if(b)p.y=b.location.y+1;player.dimension.spawnEntity(id,p);}catch{}}
+system.runInterval(()=>{for(const player of world.getPlayers()){const key=player.id,now=system.currentTick;if(now<(cooldown.get(key)??0))continue;cooldown.set(key,now+20*(45+Math.floor(Math.random()*45)));const r=Math.random();if(r<.42&&nearby(player,IDS[0],96)===0)spawn(player,IDS[0],28,42);else if(r<.72&&player.location.y<48&&nearby(player,IDS[1],48)===0)spawn(player,IDS[1],10,22);else if(r<.88&&nearby(player,IDS[2],64)===0)spawn(player,IDS[2],18,30);}},20);
+system.runInterval(()=>{for(const player of world.getPlayers()){let hits=[];try{hits=player.getEntitiesFromViewDirection({maxDistance:48});}catch{}for(const hit of hits){const e=hit.entity;if(e.typeId!=="watcher:stalker")continue;const p=point(player,34,48);try{const b=player.dimension.getTopmostBlock({x:p.x,z:p.z});if(b)p.y=b.location.y+1;e.teleport(p,{dimension:player.dimension,checkForBlocks:true});player.playSound("mob.endermen.portal",{volume:.35,pitch:.65});}catch{}}}},10);
+system.runInterval(()=>{for(const player of world.getPlayers()){const n=IDS.reduce((sum,id)=>sum+nearby(player,id,18),0);if(n>0&&Math.random()<.18){try{player.playSound("ambient.cave",{volume:.45,pitch:.75});}catch{}}}},100);
