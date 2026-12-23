@@ -1,0 +1,28 @@
+{
+  "format_version": "1.8.0",
+  "minecraft": {
+    "spawn_rules": {
+      "description": {
+        "identifier": "watcher:crawler",
+        "population_control": "monster"
+      },
+      "conditions": [
+        {
+          "minecraft:brightness_filter": {
+            "min": 0,
+            "max": 4,
+            "adjust_for_weather": true
+          },
+          "minecraft:weight": {
+            "default": 5
+          },
+          "minecraft:herd": {
+            "min_size": 1,
+            "max_size": 1
+          },
+          "minecraft:spawns_underground": {}
+        }
+      ]
+    }
+  }
+}
